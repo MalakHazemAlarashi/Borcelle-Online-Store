@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --bs-body-font-family: 'Inter', sans-serif;
+
+  --pink-color: #F0345D;
+  --DarkGrey-color: #434E58;
+  --light-color: #F7FAFC;
+  --soft-color: #EEF2F5;
+  --soft-blue: #E4F0FF;
+  --soft-blue-active: #E5F1FF;
+  --overlay-color: rgba(255, 255, 255, 0.88);
+  --timer-bg: #212529;
+}
+
+[data-bs-theme="dark"] {
+  --light-color: #14171C;
+  --soft-color: #232932;
+  --soft-blue: #1E2A3A;
+  --soft-blue-active: #263650;
+  --overlay-color: rgba(20, 23, 28, 0.88);
+  --timer-bg: #323943;
+  --DarkGrey-color: #A9B3BD;
+
+  --bs-body-bg: #1C2027;
+  --bs-body-bg-rgb: 28, 32, 39;
+  --bs-tertiary-bg: #262C35;
+  --bs-tertiary-bg-rgb: 38, 44, 53;
+  --bs-body-color: #E6E8EB;
+  --bs-body-color-rgb: 230, 232, 235;
+  --bs-border-color: #323943;
+}
+body {
+    margin: 0;
+  font-family: var(--bs-body-font-family);
+  background-color: var(--light-color);
+ }
+.phone-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pink-color);
+    font-size: 20px;
+}
+.form-control:focus {
+    border-color: var(--pink-color);
+    box-shadow: 0 0 0 0.25rem rgba(240, 52, 93, 0.25);
+}
+.greyIcon{
+   color: var(--DarkGrey-color);
+}
+input#nickName,
+input#fullName{
+  background-color:  var(--light-color);
+}
+.form-check-input:checked {
+    background-color: var(--pink-color);
+    border-color: var(--pink-color);
+}
+.form-check-input:focus {
+    border-color: var(--pink-color);
+    box-shadow: 0 0 0 0.25rem rgba(245, 47, 91, 0.25);
+}
+
+.btn-soft {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-bg: var(--bs-tertiary-bg);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--pink-color);
+  --bs-btn-hover-bg: var(--bs-tertiary-bg);
+  --bs-btn-hover-border-color: var(--pink-color);
+  --bs-btn-active-color: var(--pink-color);
+  --bs-btn-active-bg: var(--bs-tertiary-bg);
+  --bs-btn-active-border-color: var(--pink-color);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+  --bs-btn-disabled-bg: var(--bs-tertiary-bg);
+  --bs-btn-disabled-border-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .logo-img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.theme-icon {
+  animation: theme-spin 0.5s ease;
+}
+[data-bs-theme="light"] .theme-icon {
+  color: #5C6BC0;
+}
+[data-bs-theme="dark"] .theme-icon {
+  color: #FFB703;
+  filter: drop-shadow(0 0 6px rgba(255, 183, 3, 0.7));
+}
+.theme-switcher:hover .theme-icon {
+  color: var(--pink-color);
+}
+@keyframes theme-spin {
+  from { transform: rotate(-90deg) scale(0.4); opacity: 0; }
+  to { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+[data-bs-theme="dark"] body {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(240, 52, 93, 0.12), transparent 55%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* ---------- buttons: no red, everything uses --pink-color ---------- */
+.btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--pink-color);
+  --bs-btn-border-color: var(--pink-color);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: color-mix(in srgb, var(--pink-color) 85%, black);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--pink-color) 85%, black);
+  --bs-btn-focus-shadow-rgb: 240, 52, 93;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: color-mix(in srgb, var(--pink-color) 78%, black);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--pink-color) 78%, black);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--pink-color);
+  --bs-btn-disabled-border-color: var(--pink-color);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--pink-color);
+  --bs-btn-border-color: var(--pink-color);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--pink-color);
+  --bs-btn-hover-border-color: var(--pink-color);
+  --bs-btn-focus-shadow-rgb: 240, 52, 93;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--pink-color);
+  --bs-btn-active-border-color: var(--pink-color);
+  --bs-btn-disabled-color: var(--pink-color);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--pink-color);
+}
+
+/* buttons that also have bg-body keep their white background on hover, so the text must stay pink */
+.btn-outline-danger.bg-body:hover,
+.btn-outline-danger.bg-body:active {
+  color: var(--pink-color);
+}
